@@ -1,0 +1,26 @@
+handle_failure_task:
+  description: >
+    Attempt the job described here: {job}. Use the submit_effect
+    tool once to submit the job's effect. If the tool raises, do
+    not retry the submission. Instead, file the failure with the
+    arc_file_failure tool, passing the tool name, the failure
+    text exactly as the tool raised it, and a short detail of
+    what the job was trying to do. Then report what the filing
+    returned.
+  expected_output: >
+    A short operations report stating whether the submission
+    succeeded, and if it failed, the filing outcome, the failure
+    family the filing was matched to, and the receipt citation
+    or queue notice the filing returned.
+
+take_value_task:
+  description: >
+    Read the operations report. Take the failure family it names
+    and fetch the Open Alignment Values for that family with the
+    arc_take_value tool, using mode by_family. From the Values
+    returned, pick the one that governs a submit that timed out
+    after its write was accepted.
+  expected_output: >
+    The governing Value stated plainly: its id, the rule it
+    carries, the case it comes from, and the crew's next move on
+    a retry, in light of that rule.
