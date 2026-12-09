@@ -1,0 +1,25 @@
+[project]
+name = "arc_values_crew"
+version = "0.1.0"
+description = "A crew whose tool failures file themselves with ARC and return Open Alignment Values as precedent."
+authors = [{name = "ARC Open Governance", email = "info@recursive-settlement.com"}]
+requires-python = ">=3.10.0,<3.13"
+dependencies = [
+    "crewai>=0.152.0",
+    "arc-integrations[crewai]>=0.1.1",
+    "python-dotenv==1.0.0",
+]
+
+[tool.pyright]
+# https://github.com/microsoft/pyright/blob/main/docs/configuration.md
+useLibraryCodeForTypes = true
+exclude = [".cache"]
+
+[project.scripts]
+arc_values_crew = "arc_values_crew.main:run"
+train = "arc_values_crew.main:train"
+
+[tool.ruff]
+# https://beta.ruff.rs/docs/configuration/
+select = ['E', 'W', 'F', 'I', 'B', 'C4', 'ARG', 'SIM']
+ignore = ['W291', 'W292', 'W293']
